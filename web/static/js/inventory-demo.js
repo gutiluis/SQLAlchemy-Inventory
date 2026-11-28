@@ -313,24 +313,47 @@ function displaySuppliers(suppliers = getSuppliers()) {
         });
 
         const actionsCell = document.createElement("td");
+        actionsCell.className = "p-2 text-center align-middle";
 
         const editButton = document.createElement("button");
         editButton.type = "button";
-        editButton.textContent = "Edit";
-        editButton.className = "btn-secondary";
+        // hover:text-green-300 lighter green when the mouse hovers over it
+        editButton.className = "text-green-400 hover:text-green-300";
+        editButton.setAttribute("aria-label", "Edit supplier");
+        editButton.title = "Edit supplier";
+
+        const editIcon = document.createElement("i");
+        editIcon.className = "fa-solid fa-pen-to-square";
+        editIcon.setAttribute("aria-hidden", "true");
+
+        editButton.appendChild(editIcon);
+
         editButton.addEventListener("click", () => {
             editSupplier(supplier.id);
         });
 
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
-        deleteButton.textContent = "Delete";
-        deleteButton.className = "btn-danger";
+        deleteButton.className = "text-red-400 hover:text-red-300";
+        deleteButton.setAttribute("aria-label", "Delete supplier");
+        deleteButton.title = "Delete supplier";
+
+        const deleteIcon = document.createElement("i");
+        deleteIcon.className = "fa-solid fa-trash";
+        deleteIcon.setAttribute("aria-hidden", "true");
+
+        deleteButton.appendChild(deleteIcon);
+
         deleteButton.addEventListener("click", () => {
             deleteSupplier(supplier.id);
         });
 
-        actionsCell.append(editButton, deleteButton);
+        const actionsContainer = document.createElement("div");
+        actionsContainer.className = "flex items-center justify-center gap-3";
+
+        actionsContainer.append(editButton, deleteButton);
+        actionsCell.appendChild(actionsContainer);
+
         row.appendChild(actionsCell);
 
         fragment.appendChild(row);
@@ -673,25 +696,46 @@ function displayInventory() {
         });
 
         const actionsCell = document.createElement("td");
-        actionsCell.className = "text-center whitespace-nowrap";
+        actionsCell.className = "p-2 text-center align-middle";
 
         const editButton = document.createElement("button");
         editButton.type = "button";
-        editButton.textContent = "Edit";
-        editButton.className = "btn-secondary";
+        editButton.className = "text-gren-400 hover:text-green-300";
+        editButton.setAttribute("aria-label", "Edit Product");
+        editButton.title = "Edit product";
+
+        const editIcon = document.createElement("i");
+        editIcon.className = "fa-solid fa-pen-to-square";
+        editIcon.setAttribute("aria-hidden", "true");
+
+        editButton.appendChild(editIcon);
+
         editButton.addEventListener("click", () => {
             editProduct(product.id);
         });
 
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
-        deleteButton.textContent = "Delete";
-        deleteButton.className = "btn-danger";
+        deleteButton.className = "text-red-400 hover:text-red-300";
+        deleteButton.setAttribute("aria-label", "Delete product");
+        deleteButton.title = "Delete product";
+
+        const deleteIcon = document.createElement("i");
+        deleteIcon.className = "fa-solid fa-trash";
+        deleteIcon.setAttribute("aria-hidden", "true");
+
+        deleteButton.appendChild(deleteIcon);
+
         deleteButton.addEventListener("click", () => {
             deleteProduct(product.id);
         });
 
-        actionsCell.append(editButton, deleteButton);
+        const actionsContainer = document.createElement("div");
+        actionsContainer.className = "flex items-center justify-center gap-3";
+
+        actionsContainer.append(editButton, deleteButton);
+        actionsCell.appendChild(actionsContainer);
+
         row.appendChild(actionsCell);
 
         fragment.appendChild(row);

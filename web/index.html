@@ -8,6 +8,10 @@
             content="Browser-based inventory management demo."
         />
         <title>Inventory Management Demo</title>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        />
         <link rel="stylesheet" href="css/styles.css" />
         <link rel="stylesheet" href="../../CSS/styles.css" />
     </head>
@@ -183,7 +187,9 @@
                                 <th scope="col" class="p-2">Email</th>
                                 <th scope="col" class="p-2">Phone</th>
                                 <th scope="col" class="p-2">Status</th>
-                                <th scope="col" class="p-2">Actions</th>
+                                <th scope="col" class="p-2 text-center">
+                                    Actions
+                                </th>
                             </tr>
                         </thead>
                         <tbody id="supplier-table-body">
@@ -195,7 +201,10 @@
 
             <section aria-labelledby="supplier-from-heading" class="p-4">
                 <h2 id="supplier-from-heading">Add Supplier</h2>
-                <form id="supplier-form" class="grid grid-cols-1 gap-4">
+                <form
+                    id="supplier-form"
+                    class="grid grid-cols-1 md:grid-cols-2 gap-4"
+                >
                     <input type="hidden" id="supplier-id" readonly />
                     <div>
                         <label
@@ -208,6 +217,7 @@
                             id="supplier-name"
                             name="supplier_name"
                             required
+                            class="form-control"
                         />
                     </div>
                     <div>
@@ -221,6 +231,7 @@
                             id="contact-person"
                             name="contact_person"
                             required
+                            class="form-control"
                         />
                     </div>
                     <div>
@@ -234,6 +245,7 @@
                             id="supplier-email"
                             name="email"
                             required
+                            class="form-control"
                         />
                     </div>
                     <div>
@@ -247,6 +259,7 @@
                             id="supplier-phone"
                             name="phone"
                             required
+                            class="form-control"
                         />
                     </div>
                     <div>
@@ -260,6 +273,7 @@
                             id="supplier-address"
                             name="address"
                             required
+                            class="form-control"
                         />
                     </div>
 
@@ -273,7 +287,7 @@
                             id="payment-terms"
                             name="payment_terms"
                             required
-                            class="w-full rounded-md border border-green-400 bg-black px-3 py-2 text-green-400 focus:border-green-200 focus:outline-none focus:ring-1 focus:ring-green-400"
+                            class="form-control"
                         >
                             <option value="">Select payment terms</option>
                             <option value="Net 15">Net 15</option>
@@ -294,26 +308,29 @@
                             id="supplier-status"
                             name="status"
                             required
-                            class="w-full rounded-md border border-green-400 bg-black px-3 py-2 text-green-400 focus:border-green-200 focus:outline-none focus:ring-1 focus:ring-green-400"
+                            class="form-control"
                         >
                             <option value="Active">Active</option>
                             <option value="Inactive">Inactive</option>
                         </select>
                     </div>
-                    <button
-                        type="submit"
-                        id="add-supplier-button"
-                        class="btn-primary self-start"
-                    >
-                        Add Supplier
-                    </button>
-                    <button
-                        type="button"
-                        id="cancel-supplier-button"
-                        class="btn-secondary"
-                    >
-                        Cancel
-                    </button>
+                    <!-- md:col-span-2 makes the button container occupy both columns on medium and large screens -->
+                    <div class="md:col-span-2 flex justify-end gap-3 mt-4">
+                        <button
+                            type="submit"
+                            id="add-supplier-button"
+                            class="btn-primary"
+                        >
+                            Add Supplier
+                        </button>
+                        <button
+                            type="button"
+                            id="cancel-supplier-button"
+                            class="btn btn-neutral"
+                        >
+                            Cancel
+                        </button>
+                    </div>
                 </form>
             </section>
 
@@ -349,6 +366,7 @@
                             id="product-name"
                             name="product_name"
                             required
+                            class="form-control"
                         />
                     </div>
 
@@ -364,6 +382,7 @@
                             name="quantity"
                             min="0"
                             required
+                            class="form-control"
                         />
                     </div>
                     <div>
@@ -380,6 +399,7 @@
                             min="0"
                             value="5"
                             required
+                            class="form-control"
                         />
                         <p class="mt-1 text-xs text-green-400/70">
                             Alert when stock reaches this quantity or lower
@@ -398,6 +418,7 @@
                             min="0"
                             step="0.01"
                             required
+                            class="form-control"
                         />
                     </div>
 
@@ -414,6 +435,7 @@
                             min="0"
                             step="0.01"
                             required
+                            class="form-control"
                         />
                     </div>
 
@@ -421,22 +443,23 @@
                         <span>Last Updated</span>
                         <time id="updated-at"></time>
                     </div>
-                    <!-- self-start retain natural height -->
-                    <button
-                        type="submit"
-                        id="submit-button"
-                        class="btn-primary self-start"
-                    >
-                        Add Product
-                    </button>
+                    <div class="flex justify-end gap-3 mt-4 md:col-span-2">
+                        <button
+                            type="submit"
+                            id="submit-button"
+                            class="btn btn-primary"
+                        >
+                            Add Product
+                        </button>
 
-                    <button
-                        type="button"
-                        id="cancel-button"
-                        class="btn-secondary"
-                    >
-                        Cancel
-                    </button>
+                        <button
+                            type="button"
+                            id="cancel-button"
+                            class="btn btn-neutral"
+                        >
+                            Cancel
+                        </button>
+                    </div>
                 </form>
             </section>
 
