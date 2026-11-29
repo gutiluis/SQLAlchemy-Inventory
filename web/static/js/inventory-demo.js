@@ -94,6 +94,28 @@ const emptyMessage = document.querySelector("#empty-message");
 const supplierEmptyMessage = document.querySelector("#supplier-empty-message");
 const exportButton = document.querySelector("#export-button");
 const productSearch = document.getElementById("product-search");
+const currentTime = document.getElementById("current-time");
+const currentDate = document.getElementById("current-date");
+
+function updateClock() {
+    const now = new Date();
+
+    currentTime.textContent = now.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+    });
+
+    currentDate.textContent = now.toLocaleDateString("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+    });
+}
+updateClock();
+setInterval(updateClock, 1000);
+
 // current year display
 document.querySelectorAll(".current-year").forEach((element) => {
     element.textContent = new Date().getFullYear();

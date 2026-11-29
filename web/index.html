@@ -18,9 +18,23 @@
 
     <body class="px-2 py-4 sm:px-4 sm:py-8">
         <main>
-            <header>
-                <h1>Inventory Resource Planner</h1>
-                <p>Demo to manage sample products</p>
+            <header class="flex items-start justify-between gap-4 pb-2">
+                <div class="flex flex-col gap-1">
+                    <h1 class="m-0 text-left">Inventory Resource Planner</h1>
+                    <p class="m-0 leading-none">
+                        Demo to manage sample products
+                    </p>
+                </div>
+                <div class="flex shrink-0 flex-col items-end gap-1">
+                    <p
+                        id="current-time"
+                        class="m-0 text-lg font-semibold leading-none text-green-400"
+                    ></p>
+                    <p
+                        id="current-date"
+                        class="m-0 text-xs leading-none text-gray-400"
+                    ></p>
+                </div>
             </header>
             <section aria-labelledby="analytics-heading" class="p-4">
                 <h2 id="analytics-heading">
@@ -115,7 +129,7 @@
                             id="reset-button"
                             class="btn-danger"
                         >
-                            Reset Demo Inventory
+                            Reset Inventory
                         </button>
                     </div>
                 </header>
@@ -175,7 +189,7 @@
                         id="reset-suppliers"
                         class="btn-danger"
                     >
-                        Reset Demo Suppliers
+                        Reset Suppliers
                     </button>
                 </header>
                 <div
@@ -237,8 +251,13 @@
                 </div>
             </section>
 
-            <section aria-labelledby="supplier-from-heading" class="p-4">
-                <h2 id="supplier-from-heading">Add Supplier</h2>
+            <section aria-labelledby="supplier-form-heading" class="p-4">
+                <h2
+                    id="supplier-form-heading"
+                    class="mb-4 text-xl font-semibold text-green-400"
+                >
+                    Add Supplier
+                </h2>
                 <form
                     id="supplier-form"
                     class="grid grid-cols-1 md:grid-cols-2 gap-4"
@@ -289,7 +308,7 @@
                     <div>
                         <label
                             for="supplier-phone"
-                            class="block mb-2 /text-sm font-medium text-green-400"
+                            class="block mb-2 text-sm font-medium text-green-400"
                             >Phone</label
                         >
                         <input
@@ -373,7 +392,12 @@
             </section>
 
             <section aria-labelledby="inventory-form-heading" class="p-4">
-                <h2 id="inventory-form-heading">Add Product</h2>
+                <h2
+                    id="inventory-form-heading"
+                    class="mb-4 text-xl font-semibold text-green-400"
+                >
+                    Add Product
+                </h2>
 
                 <form id="product-form" class="grid grid-cols-1 gap-4">
                     <input type="hidden" id="product-id" readonly />

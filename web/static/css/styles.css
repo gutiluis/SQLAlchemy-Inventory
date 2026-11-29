@@ -29,8 +29,8 @@ h2 {
     text-align: center;
 }
 
-h1 {
-    margin-bottom: 2rem;
+header h1 {
+    text-align: left;
 }
 
 h2 {
