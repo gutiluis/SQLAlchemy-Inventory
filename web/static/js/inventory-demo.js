@@ -10,7 +10,7 @@ const initialSuppliers = [
         contact_person: "Hanna Smith",
         email: "hanna@techsupplies.com",
         phone: "640-333-4323",
-        address: "123 Anzio Drive",
+        address: "123 Anzio Drive, Moncton",
         payment_terms: "Net 30",
         status: "Active",
     },
@@ -20,7 +20,17 @@ const initialSuppliers = [
         contact_person: "Jeff Earling",
         email: "jeff@digital.com",
         phone: "332-945-0021",
-        address: "9542 Main Street",
+        address: "9542 Main Street, Richmond",
+        payment_terms: "Net 15",
+        status: "Active",
+    },
+    {
+        id: 3,
+        supplier_name: "Amazon",
+        contact_person: "Jeff B.",
+        email: "jeff@amazon.com",
+        phone: "233-441-4953",
+        address: "445 Hallmarck St., Vancouver",
         payment_terms: "Net 15",
         status: "Active",
     },
@@ -48,8 +58,8 @@ const initialProducts = [
     {
         id: 3,
         product_name: "Wireless Mouse",
-        supplier_id: 1,
-        quantity: 20,
+        supplier_id: 3,
+        quantity: 0,
         unit_cost: 20,
         selling_price: 22.99,
         updated_at: "2026-11-03T14:15:00",
@@ -914,17 +924,16 @@ function displayLowStockAlerts(products) {
         const status = getStockStatus(product);
 
         item.className =
-            "flex flex-col gap-2 rounded-md border p-3 sm:flex-row sm:items-center sm:gap-4";
+            "grid grid-cols-1 items-center gap-2 rounded-md border p-3 sm:grid-cols-[1fr_2fr_1fr] sm:gap-4";
 
-        name.className = "shrink-0 font-medium text-green-400";
+        name.className = "font-medium text-green-400 sm:text-left";
         name.textContent = product.product_name;
 
-        details.className =
-            "min-w-0 flex-1 text-sm text-green-400/70 text-center";
+        details.className = "min-w-0 text-center text-sm text-green-400/70";
 
         statusDot.className = `h-2 w-2 shrink-0 rounded-full ${statusDotClasses[status]}`;
 
-        statusBadge.className = `inline-flex w-max shrink-0 items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${statusClasses[status]}`;
+        statusBadge.className = `inline-flex w-max shrink-0 items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold sm:justify-self-end ${statusClasses[status]}`;
 
         details.textContent =
             `Supplier: ${getSupplierName(product.supplier_id)} | ` +
