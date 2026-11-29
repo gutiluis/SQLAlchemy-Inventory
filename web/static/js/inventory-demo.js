@@ -490,6 +490,7 @@ function displayInventoryKPIs(products) {
 const backgroundBar = {
     id: "backgroundBar",
     beforeDatasetsDraw(chart) {
+        if (!chart.scales.y) return;
         const {
             ctx,
             chartArea: { left, right },
@@ -516,9 +517,85 @@ const backgroundBar = {
         ctx.restore();
     },
 };
+
 Chart.register(backgroundBar);
+
 let unitCostChart;
 let inventoryValueChart;
+let stockDistributionChart;
+
+function displayStockDistributionChart(products) {
+    const ctx = document
+        .getElementById("stock-distribution-chart")
+        .getContext("2d");
+
+    const stockCounts = {
+        inStock: 0,
+        lowStock: 0,
+        outOfStock: 0,
+    };
+
+    products.forEach((product) => {
+        const status = getStockStatus(product);
+
+        if (status === "in-stock") {
+            stockCounts.inStock++;
+        } else if (status === "low-stock") {
+            stockCounts.lowStock++;
+        } else if (status === "out-of-stock") {
+            stockCounts.outOfStock++;
+        }
+    });
+
+    if (stockDistributionChart) {
+        stockDistributionChart.destroy();
+    }
+
+    stockDistributionChart = new Chart(ctx, {
+        type: "pie",
+
+        data: {
+            labels: ["In Stock", "Low Stock", "Out of Stock"],
+
+            datasets: [
+                {
+                    data: [
+                        stockCounts.inStock,
+                        stockCounts.lowStock,
+                        stockCounts.outOfStock,
+                    ],
+
+                    backgroundColor: ["#4ade80", "#facc15", "#ef4444"],
+
+                    borderColor: "#000000",
+                    borderWidth: 2,
+                    hoverOffset: 8,
+                },
+            ],
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: "bottom",
+
+                    labels: {
+                        color: "#4ade80",
+                        padding: 20,
+                    },
+                },
+
+                tooltip: {
+                    enabled: true,
+                },
+            },
+        },
+    });
+}
+
 function displayInventoryCharts(products) {
     const labels = products.map((product) => product.product_name);
     const unitCosts = products.map((product) => product.unit_cost);
@@ -596,6 +673,7 @@ function displayInventoryCharts(products) {
             options: chartOptions,
         },
     );
+    displayStockDistributionChart(products);
 }
 
 productSearch.addEventListener("input", () => {

@@ -43,6 +43,7 @@
                 >
                     Inventory Analytics - <span class="current-year"></span>
                 </h2>
+
                 <div
                     id="inventory-kpis"
                     class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
@@ -84,6 +85,19 @@
                         </p>
                         <div class="h-64">
                             <canvas id="inventory-value-chart"></canvas>
+                        </div>
+                    </article>
+                </div>
+                <div class="mt-8 flex justify-center">
+                    <article
+                        class="w-full max-w-md rounded-lg border border-green-400 bg-black p-4"
+                    >
+                        <h3 class="mb-4 text-lg font-semibold text-green-400">
+                            Stock Distribution
+                        </h3>
+
+                        <div class="relative h-80">
+                            <canvas id="stock-distribution-chart"></canvas>
                         </div>
                     </article>
                 </div>
