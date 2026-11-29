@@ -56,6 +56,7 @@ form {
     font-size: 0.875rem;
 }
 
+/* tables */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -66,13 +67,64 @@ th,
 td {
     padding: 0.85rem;
     border: 1px solid #166534;
+    vertical-align: middle;
 }
 
 th {
     background: #14532d;
     color: #dcfce7;
+    text-align: center;
 }
 
 td {
     background: #080808;
+    text-align: left;
+}
+
+/* ID */
+#inventory-table th:first-child,
+#inventory-table td:first-child {
+    text-align: center;
+}
+
+/* quantity */
+#inventory-table th:nth-child(4),
+#inventory-table td:nth-child(4) {
+    text-align: right;
+}
+
+/* stock status */
+#inventory-table th:nth-child(5),
+#inventory-table td:nth-child(5) {
+    text-align: center;
+}
+
+/* unit cost and selling price */
+#inventory-table th:nth-child(6),
+#inventory-table th:nth-child(7),
+#inventory-table td:nth-child(6),
+#inventory-table td:nth-child(7) {
+    text-align: right;
+}
+
+/* actions column */
+#inventory-table th:last-child,
+#inventory-table td:last-child {
+    text-align: center;
+}
+
+/* prevent heading wrapping */
+#inventory-table th:nth-child(5),
+#inventory-table th:nth-child(8) {
+    white-space: nowrap;
+}
+
+/* supplier table */
+#supplier-table th:first-child,
+#supplier-table td:first-child,
+#supplier-table th:nth-child(6),
+#supplier-table td:nth-child(6),
+#supplier-table th:last-child,
+#supplier-table td:last-child {
+    text-align: center;
 }

@@ -301,19 +301,15 @@ function displaySuppliers(suppliers = getSuppliers()) {
             supplier.status,
         ];
 
-        values.forEach((value, index) => {
+        values.forEach((value) => {
             const cell = document.createElement("td");
-
-            cell.className = [1, 2, 3, 4].includes(index)
-                ? "whitespace-normal break-words"
-                : "whitespace-nowrap";
 
             cell.textContent = value;
             row.appendChild(cell);
         });
-
+        // actions column
         const actionsCell = document.createElement("td");
-        actionsCell.className = "p-2 text-center align-middle";
+        actionsCell.className = "p-2 align-middle";
 
         const editButton = document.createElement("button");
         editButton.type = "button";
