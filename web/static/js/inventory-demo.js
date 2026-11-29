@@ -93,6 +93,7 @@ const productSupplierSelect = document.getElementById("product-supplier");
 const emptyMessage = document.querySelector("#empty-message");
 const supplierEmptyMessage = document.querySelector("#supplier-empty-message");
 const exportButton = document.querySelector("#export-button");
+const productSearch = document.getElementById("product-search");
 // current year display
 document.querySelectorAll(".current-year").forEach((element) => {
     element.textContent = new Date().getFullYear();
@@ -190,6 +191,7 @@ function searchSuppliers(searchTerm) {
 supplierSearchInput.addEventListener("input", (event) => {
     searchSuppliers(event.target.value);
 });
+
 supplierForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const suppliers = getSuppliers();
@@ -573,6 +575,11 @@ function displayInventoryCharts(products) {
         },
     );
 }
+
+productSearch.addEventListener("input", () => {
+    displayInventoryTable();
+});
+
 function getSupplierName(supplierId) {
     const suppliers = getSuppliers();
     const supplier = suppliers.find((supplier) => supplier.id === supplierId);
@@ -622,18 +629,34 @@ const statusDotClasses = {
 // Display html table inventory
 function displayInventory() {
     const products = getInventory();
+
     displayInventoryKPIs(products);
     displayLowStockAlerts(products);
     displayInventoryCharts(products);
+    displayInventoryTable(products);
+}
+
+function displayInventoryTable(products = getInventory()) {
+    const searchTerm = productSearch.value.toLowerCase().trim();
+
+    const filteredProducts = products.filter((product) => {
+        const supplierName = getSupplierName(product.supplier_id);
+
+        return (
+            product.product_name.toLowerCase().includes(searchTerm) ||
+            supplierName.toLowerCase().includes(searchTerm)
+        );
+    });
+
     inventoryTableBody.replaceChildren();
 
     const fragment = document.createDocumentFragment();
 
-    inventoryCount.textContent = `${products.length} ${products.length === 1 ? "product" : "products"}`;
+    inventoryCount.textContent = `${filteredProducts.length} ${filteredProducts.length === 1 ? "product" : "products"}`;
 
-    emptyMessage.hidden = products.length !== 0;
+    emptyMessage.hidden = filteredProducts.length !== 0;
 
-    products.forEach((product) => {
+    filteredProducts.forEach((product) => {
         const row = document.createElement("tr");
         const formattedDate = formatDate(product.updated_at);
 
@@ -649,8 +672,6 @@ function displayInventory() {
             cell.textContent = value;
             row.appendChild(cell);
         });
-
-        // stock status
         const statusCell = document.createElement("td");
         const statusBadge = document.createElement("span");
         const status = getStockStatus(product);
@@ -670,7 +691,6 @@ function displayInventory() {
             `$${Number(product.selling_price).toFixed(2)}`,
             formattedDate,
         ];
-
         remainingValues.forEach((value) => {
             const cell = document.createElement("td");
             cell.textContent = value;
