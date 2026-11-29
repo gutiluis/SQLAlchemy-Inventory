@@ -813,20 +813,22 @@ function displayLowStockAlerts(products) {
         const status = getStockStatus(product);
 
         item.className =
-            "flex flex-col gap-2 rounded-md border p-3 sm:flex-row sm:items-center sm:justify-between";
+            "flex flex-col gap-2 rounded-md border p-3 sm:flex-row sm:items-center sm:gap-4";
 
-        name.className = "font-medium text-green-400";
+        name.className = "shrink-0 font-medium text-green-400";
         name.textContent = product.product_name;
 
-        details.className = "text-sm text-green-400/70";
-        details.textContent =
-            `Supplier: ${getSupplierName(product.supplier_id)} | ` +
-            `Stock: ${product.quantity} | ` +
-            `Reorder level: ${product.reorder_level ?? 5}`;
+        details.className =
+            "min-w-0 flex-1 text-sm text-green-400/70 text-center";
 
         statusDot.className = `h-2 w-2 shrink-0 rounded-full ${statusDotClasses[status]}`;
 
         statusBadge.className = `inline-flex w-max shrink-0 items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${statusClasses[status]}`;
+
+        details.textContent =
+            `Supplier: ${getSupplierName(product.supplier_id)} | ` +
+            `Stock: ${product.quantity} | ` +
+            `Reorder level: ${product.reorder_level ?? 5}`;
 
         statusBadge.textContent = statusLabels[status];
         statusBadge.prepend(statusDot);

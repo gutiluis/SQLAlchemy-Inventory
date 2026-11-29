@@ -167,13 +167,19 @@
                 >
                     <!-- JS Supplier KPIs -->
                 </div>
-                <div class="mt-6">
+                <div class="mt-6 flex flex-col justify-center">
                     <label for="supplier-search">Search Suppliers</label>
-                    <input
-                        type="search"
-                        id="supplier-search"
-                        placeholder="Search by supplier or contact..."
-                    />
+                    <div class="relative mt-2">
+                        <i
+                            class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-green-400"
+                        ></i>
+                        <input
+                            type="search"
+                            id="supplier-search"
+                            placeholder="Search by supplier or contact..."
+                            class="w-full rounded-md border border-green-400 py-2 pl-10 pr-3 text-green-400 placeholder:text-gray-500 focus:border-green-400 focus:outline-none focus:ring-1 focus:ring-green-400"
+                        />
+                    </div>
                 </div>
                 <p id="supplier-count" aria-live="polite">0 Suppliers</p>
                 <p id="supplier-empty-message" hidden>No suppliers found.</p>
@@ -251,7 +257,7 @@
                     <div>
                         <label
                             for="supplier-phone"
-                            class="block mb-2 text-sm font-medium text-green-400"
+                            class="block mb-2 /text-sm font-medium text-green-400"
                             >Phone</label
                         >
                         <input
@@ -326,7 +332,7 @@
                         <button
                             type="button"
                             id="cancel-supplier-button"
-                            class="btn btn-neutral"
+                            class="btn-neutral"
                         >
                             Cancel
                         </button>
@@ -447,7 +453,7 @@
                         <button
                             type="submit"
                             id="submit-button"
-                            class="btn btn-primary"
+                            class="btn-primary"
                         >
                             Add Product
                         </button>
@@ -455,7 +461,7 @@
                         <button
                             type="button"
                             id="cancel-button"
-                            class="btn btn-neutral"
+                            class="btn-neutral"
                         >
                             Cancel
                         </button>
