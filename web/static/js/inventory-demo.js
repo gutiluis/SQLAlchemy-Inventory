@@ -644,34 +644,24 @@ function displayInventory() {
             product.quantity,
         ];
 
-        values.forEach((value, index) => {
+        values.forEach((value) => {
             const cell = document.createElement("td");
-
-            const cellClasses = [
-                "text-center whitespace-nowrap",
-                "text-left whitespace-normal break-words",
-                "text-left whitespace-normal break-words",
-                "text-right whitespace-nowrap tabular-nums",
-            ];
-            cell.className = `p-2 ${cellClasses[index]}`;
             cell.textContent = value;
             row.appendChild(cell);
         });
 
+        // stock status
         const statusCell = document.createElement("td");
-        statusCell.className = "p-2 text-center whitespace-nowrap";
-
         const statusBadge = document.createElement("span");
         const status = getStockStatus(product);
 
         const statusDot = document.createElement("span");
-        statusDot.className = `h-2 w-2 shrink-0 rounded-full ${statusDotClasses[status]}`;
+        statusDot.classList.add("status-dot");
 
         statusBadge.textContent = statusLabels[status];
-        statusBadge.className = `inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-semibold ${statusClasses[status]}`;
+        statusBadge.classList.add("status-badge", status);
 
         statusBadge.prepend(statusDot);
-
         statusCell.appendChild(statusBadge);
         row.appendChild(statusCell);
 
@@ -681,12 +671,8 @@ function displayInventory() {
             formattedDate,
         ];
 
-        remainingValues.forEach((value, index) => {
+        remainingValues.forEach((value) => {
             const cell = document.createElement("td");
-            cell.className =
-                index === 2
-                    ? "text-center whitespace-nowrap"
-                    : "text-right whitespace-nowrap tabular-nums";
             cell.textContent = value;
             row.appendChild(cell);
         });
@@ -696,7 +682,7 @@ function displayInventory() {
 
         const editButton = document.createElement("button");
         editButton.type = "button";
-        editButton.className = "text-gren-400 hover:text-green-300";
+        editButton.className = "text-green-400 hover:text-green-300";
         editButton.setAttribute("aria-label", "Edit Product");
         editButton.title = "Edit product";
 
@@ -731,7 +717,6 @@ function displayInventory() {
 
         actionsContainer.append(editButton, deleteButton);
         actionsCell.appendChild(actionsContainer);
-
         row.appendChild(actionsCell);
 
         fragment.appendChild(row);
