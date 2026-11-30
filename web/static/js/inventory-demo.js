@@ -289,13 +289,10 @@ function createStockDistributionChart(inStock, lowStock, outOfStock) {
             plugins: {
                 legend: {
                     display: true,
-                    position: "bottom",
-                    align: "center",
+                    position: "right",
                     labels: {
                         usePointStyle: true,
                         pointStyle: "circle",
-                        boxWidth: 8,
-                        boxHeight: 8,
                         padding: 15,
                         color: "#4ade80",
                     },
