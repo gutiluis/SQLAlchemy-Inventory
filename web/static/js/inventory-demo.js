@@ -180,6 +180,93 @@ function exportInventoryCSV() {
 
     URL.revokeObjectURL(url);
 }
+// plugin
+const doughnutCenterText = {
+    id: "doughnutCenterText",
+
+    afterDraw(chart) {
+        const { ctx, chartArea } = chart;
+
+        if (!chartArea) {
+            return;
+        }
+
+        const totalProducts = chart.data.datasets[0].data.reduce(
+            (total, count) => total + count,
+            0,
+        );
+
+        const centerX = (chartArea.left + chartArea.right) / 2;
+        const centerY = (chartArea.top + chartArea.bottom) / 2;
+
+        ctx.save();
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.font = "bold 28px sans-serif";
+        ctx.fillStyle = "#4ade80";
+        ctx.fillText(totalProducts, centerX, centerY - 10);
+
+        // text for the middle of the chart
+        ctx.font = "12px sans-serif";
+        ctx.fillStyle = "#a3a3a3";
+        ctx.fillText("Total Products", centerX, centerY + 15);
+
+        ctx.restore();
+    },
+};
+
+function createStockDistributionChart() {
+    const ctx = document
+        .getElementById("stock-distribution-chart")
+        .getContext("2d");
+
+    const products = getInventory();
+
+    const inStock = products.filter(
+        (product) => getStockStatus(product) === "in-stock",
+    ).length;
+
+    const lowStock = products.filter(
+        (product) => getStockStatus(product) === "low-stock",
+    ).length;
+
+    const outOfStock = products.filter(
+        (product) => getStockStatus(product) === "out-of-stock",
+    ).length;
+
+    new Chart(ctx, {
+        type: "doughnut",
+        data: {
+            labels: ["In Stock", "Low Stock", "Out of Stock"],
+            datasets: [
+                {
+                    data: [inStock, lowStock, outOfStock],
+                    backgroundColor: ["#22c55e", "#eab308", "#ef4444"],
+                    borderColor: "#000000",
+                    borderWidth: 2,
+                },
+            ],
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "65%",
+            plugins: {
+                legend: {
+                    position: "bottom",
+                    labels: {
+                        color: "#4ade80",
+                        padding: 15,
+                    },
+                },
+            },
+        },
+        plugins: [doughnutCenterText],
+    });
+}
+
 // supplier product relationship
 function displaySupplierOptions() {
     const suppliers = getSuppliers();
@@ -532,79 +619,6 @@ Chart.register(backgroundBar);
 
 let unitCostChart;
 let inventoryValueChart;
-let stockDistributionChart;
-
-function displayStockDistributionChart(products) {
-    const ctx = document
-        .getElementById("stock-distribution-chart")
-        .getContext("2d");
-
-    const stockCounts = {
-        inStock: 0,
-        lowStock: 0,
-        outOfStock: 0,
-    };
-
-    products.forEach((product) => {
-        const status = getStockStatus(product);
-
-        if (status === "in-stock") {
-            stockCounts.inStock++;
-        } else if (status === "low-stock") {
-            stockCounts.lowStock++;
-        } else if (status === "out-of-stock") {
-            stockCounts.outOfStock++;
-        }
-    });
-
-    if (stockDistributionChart) {
-        stockDistributionChart.destroy();
-    }
-
-    stockDistributionChart = new Chart(ctx, {
-        type: "pie",
-
-        data: {
-            labels: ["In Stock", "Low Stock", "Out of Stock"],
-
-            datasets: [
-                {
-                    data: [
-                        stockCounts.inStock,
-                        stockCounts.lowStock,
-                        stockCounts.outOfStock,
-                    ],
-
-                    backgroundColor: ["#4ade80", "#facc15", "#ef4444"],
-
-                    borderColor: "#000000",
-                    borderWidth: 2,
-                    hoverOffset: 8,
-                },
-            ],
-        },
-
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-
-            plugins: {
-                legend: {
-                    position: "bottom",
-
-                    labels: {
-                        color: "#4ade80",
-                        padding: 20,
-                    },
-                },
-
-                tooltip: {
-                    enabled: true,
-                },
-            },
-        },
-    });
-}
 
 function displayInventoryCharts(products) {
     const labels = products.map((product) => product.product_name);
@@ -683,7 +697,7 @@ function displayInventoryCharts(products) {
             options: chartOptions,
         },
     );
-    displayStockDistributionChart(products);
+    createStockDistributionChart(products);
 }
 
 productSearch.addEventListener("input", () => {
