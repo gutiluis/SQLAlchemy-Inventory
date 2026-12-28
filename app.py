@@ -8,7 +8,7 @@
 # http://localhost:5000/
 
 from flask import Flask, jsonify, request
-from models import (Base, session, Product, engine)
+from models import Base, session, Product, engine
 from sqlite_CSV_backup import make_csv_backup_from_sqlite
 from datetime import datetime
 import logging
@@ -21,6 +21,7 @@ logging.basicConfig(level=logging.INFO)
 Base.metadata.create_all(engine)
 
 # --- CRUD Endpoints ---
+
 
 @app.route("/products", methods=["GET"])
 def get_products():
@@ -46,13 +47,15 @@ def get_product(product_id):
     if not product:
         return jsonify({"error": "Product not found"}), 404
 
-    return jsonify({
-        "id": product.id,
-        "name": product.product_name,
-        "price": product.product_price / 100,
-        "quantity": product.product_quantity,
-        "last_updated": str(product.date_updated),
-    })
+    return jsonify(
+        {
+            "id": product.id,
+            "name": product.product_name,
+            "price": product.product_price / 100,
+            "quantity": product.product_quantity,
+            "last_updated": str(product.date_updated),
+        }
+    )
 
 
 @app.route("/products", methods=["POST"])
@@ -64,7 +67,7 @@ def add_product():
             product_name=data["name"],
             product_price=int(float(data["price"]) * 100),  # convert dollars → cents
             product_quantity=float(data["quantity"]),
-            date_updated=datetime.strptime(data["last_updated"], "%Y-%m-%d").date()
+            date_updated=datetime.strptime(data["last_updated"], "%Y-%m-%d").date(),
         )
         session.add(new_product)
         session.commit()
@@ -83,6 +86,5 @@ def backup():
     return jsonify({"message": "Backup created successfully!"})
 
 
-# --- Run server ---
 if __name__ == "__main__":
     app.run(debug=True)
