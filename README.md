@@ -1,25 +1,32 @@
 # Inventory Management
 
-A Python console application with a browser demo for managing store inventory using SQLAlchemy ORM and SQLite.
+A Python inventory management application using SQLAlchemy ORM, SQLite, and a Flask REST API, with a standalone browser-based inventory demo.
 
 ## Overview
 
-The application imports product data from a CSV file, stores records in a SQLite database, and allows users to manage inventory through a console menu.
+The application stores inventory records using SQLAlchemy and SQLite and exposes product data through a Flask REST API.
+
+The repository also includes an independent browser demo for inventory and supplier management.
 
 ## Features
 
-- Import and clean inventory data from CSV.
-- Store products using SQLAlchemy ORM.
-- View product details by ID.
-- Add new products.
-- Convert product prices into cents.
+- Store product records using SQLAlchemy ORM.
+- Retrieve product details by ID.
+- List all products through JSON endpoints.
+- Add new products through the REST API.
+- Convert product prices into cents for database storage.
 - Export database records to a CSV backup.
+- Standalone browser-based inventory and supplier management demo.
 
 ## Technologies
 
 - Python
+- Flask
 - SQLAlchemy
 - SQLite
+- JavaScript
+- HTML5
+- CSS
 - CSV and File I/O
 
 ## Installation
@@ -30,81 +37,70 @@ Install the dependencies:
 pip install -r requirements.txt
 ```
 
-Run the application:
+## Run the Flask REST API
 
 ```bash
-python app.py
+python3 flask_rest_api.py
 ```
 
-## Usage
+The API runs locally at:
 
-Choose an option from the console menu:
+```text
+http://127.0.0.1:5000
+```
 
-| Option | Description             |
-| ------ | ----------------------- |
-| `V`    | View a product by ID    |
-| `A`    | Add a new product       |
-| `B`    | Export inventory to CSV |
+## API Endpoints
+
+| Method | Endpoint         | Description              |
+| ------ | ---------------- | ------------------------ |
+| GET    | `/products`      | Retrieve all products    |
+| GET    | `/products/<id>` | Retrieve a product by ID |
+| POST   | `/products`      | Add a new product        |
+| POST   | `/backup`        | Create a CSV backup      |
 
 ## Data Model
 
 The `Product` model contains:
 
-- `product_id` – Automatically generated primary key.
-- `product_name` – Product name.
-- `product_quantity` – Available quantity.
-- `product_price` – Price stored in cents.
-- `date_updated` – Last update date.
+- `id` — Automatically generated primary key.
+- `product_name` — Product name.
+- `product_quantity` — Available quantity.
+- `product_price` — Price stored in cents.
+- `date_updated` — Last update date.
 
-## Input and Output
+## Project Structure
 
-- **Input:** `inventory.csv`
-- **Database:** SQLite
-- **Output:** CSV inventory backup
-
----
-
-### to run the flask rest api
-
+```text
+SQLAlchemy-Inventory/
+├── flask_rest_api.py
+├── models.py
+├── requirements.txt
+├── README.md
+└── web/
+    ├── index.html
+    └── static/
+        ├── css/
+        │   └── styles.css
+        └── js/
+            └── inventory-demo.js
 ```
-python3 flask_rest_api.py
-```
 
----
+## Standalone Browser Demo
+
+The `web/` directory contains an independent frontend demo. It uses sample data and browser storage and is not connected to the Flask REST API.
 
 ## Contributing
 
-If you are interested in reporting/fixing issues and contributing directly to the code base, please see [CONTRIBUTING.md](https://github.com/gutiluis/.github/blob/main/CONTRIBUTING.md) for more information on what we're looking for and how to get started.
-
----
+Please see [CONTRIBUTING.md](https://github.com/gutiluis/.github/blob/main/CONTRIBUTING.md) for contribution guidelines.
 
 ## Code of Conduct
 
-By participating in this project, you agree to abide by our [Code of Conduct](https://github.com/gutiluis/.github/blob/main/CODE_OF_CONDUCT.md).
-
----
+Please review our [Code of Conduct](https://github.com/gutiluis/.github/blob/main/CODE_OF_CONDUCT.md).
 
 ## Security Policy
 
-If you discover a security vulnerability, please review our [Security Policy](https://github.com/gutiluis/.github/blob/main/SECURITY.md) for reporting guidelines.
-
----
-
-## Support
-
-If you run into any issues or have questions, please check our [SUPPORT.md](https://github.com/gutiluis/.github/blob/main/SUPPORT.md) file for guidance, or reach out through one of our community channels below.
-
----
-
-## Community
-
-Info on reporting bugs, getting help, finding third-party tools and sample apps, and more can be found on our **Community** channels:
-
-- **Slack Workspace:** [technobool.slack.com](https://technobool.slack.com)
-- **GitHub Discussions:** [Open a discussion](https://github.com/gutiluis/SQLAlchemy-Inventory/discussions)
-
----
+Please review our [Security Policy](https://github.com/gutiluis/.github/blob/main/SECURITY.md).
 
 ## License
 
-[MIT LICENSE](LICENSE)
+[MIT License](LICENSE)
