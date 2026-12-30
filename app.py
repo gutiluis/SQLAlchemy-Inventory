@@ -39,6 +39,8 @@ class User(UserMixin, db.Model):
 
 # Create admin user (skip if exists)
 with app.app_context():
+    # build tables for all class models in same file
+    db.create_all()
     # User class is defined locally in this file
     if db.session.query(User).filter_by(username="admin").first():
         logging.info("Admin user already exists, skipping creation")
@@ -51,6 +53,7 @@ with app.app_context():
             )
         )
         db.session.commit()
+
 
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 

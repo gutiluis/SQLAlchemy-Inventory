@@ -27,7 +27,7 @@ class Supplier(db.Model):
 
     id = db.Column(Integer, primary_key=True, autoincrement=True)
     name = db.Column("Name", String)
-    date_updated = db.Column("Last Update, DateTime")
+    date_updated = db.Column("Last Update", DateTime)
 
     def __repr__(self):
         return f"Name: {self.name}"
