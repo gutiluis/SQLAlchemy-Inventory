@@ -1,27 +1,33 @@
 #!/usr/bin/env python3
 
 # file: models.py
-# descr: can make models csv or sqlite
+# descr: SQLAlchemy models using Flask-SQLAlchemy
 
-from sqlalchemy import create_engine, Column, Integer, String, DateTime
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from flask_sqlalchemy import SQLAlchemy
 
-
-engine = create_engine("sqlite:///inventory.db", echo=False)
-Session = sessionmaker(bind=engine)
-session = Session()
-Base = declarative_base()
+db = SQLAlchemy()
+from sqlalchemy import Column, Integer, String, DateTime
 
 
-class Product(Base):
+class Product(db.Model):
     __tablename__ = "products"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    product_name = Column("Name", String)
-    product_price = Column("Price", Integer)
-    product_quantity = Column("Quantity", Integer)
-    date_updated = Column("Last_update", DateTime)
+    id = db.Column(Integer, primary_key=True, autoincrement=True)
+    name = db.Column("Name", String)
+    price = db.Column("Price", Integer)
+    quantity = db.Column("Quantity", Integer)
+    date_updated = db.Column("Last Update", DateTime)
 
     def __repr__(self):
-        return f"Name: {self.product_name} Price: {self.product_price} Quantity: {self.product_quantity} Last_update: {self.date_updated}"
+        return f"Name: {self.name} Price: {self.price} Quantity: {self.quantity} Last_update: {self.date_updated}"
+
+
+class Supplier(db.Model):
+    __tablename__ = "suppliers"
+
+    id = db.Column(Integer, primary_key=True, autoincrement=True)
+    name = db.Column("Name", String)
+    date_updated = db.Column("Last Update, DateTime")
+
+    def __repr__(self):
+        return f"Name: {self.name}"

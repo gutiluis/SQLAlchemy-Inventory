@@ -1,89 +1,85 @@
 #!/usr/bin/env python3
+# file: flask_inventory_admin.py
+# descr: Flask Admin dashboard with authentication
 
-# file: flask_inventory_api.py
-# descr:
-
-# to check...
-# http://127.0.0.1:5000/products
-# http://localhost:5000/
-
-from flask import Flask, jsonify, request
-from models import Base, session, Product, engine
-from sqlite_CSV_backup import make_csv_backup_from_sqlite
+from flask import Flask, redirect, url_for, jsonify, request
+from models import db, Product, Supplier
 from datetime import datetime
 import logging
+from functools import wraps
+from werkzeug.security import generate_password_hash, check_password_hash
+from flask_login import (
+    LoginManager,
+    UserMixin,
+    login_user,
+    logout_user,
+    login_required,
+    current_user,
+)
+from flask_admin import Admin, AdminIndexView, expose
+from flask_admin.contrib.sqla import ModelView
+from sqlalchemy import Integer, String
 
 # Setup
 app = Flask(__name__)
+app.config["SECRET_KEY"] = "your-secret-key-change-in-production"
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///inventory.db"
 logging.basicConfig(level=logging.INFO)
-
-# Ensure DB exists
-Base.metadata.create_all(engine)
-
-# --- CRUD Endpoints ---
+db.init_app(app)
 
 
-@app.route("/products", methods=["GET"])
-def get_products():
-    """List all products"""
-    products = session.query(Product).all()
-    result = [
-        {
-            "id": p.id,
-            "name": p.product_name,
-            "price": p.product_price / 100,  # back to dollars
-            "quantity": p.product_quantity,
-            "last_updated": str(p.date_updated),
-        }
-        for p in products
-    ]
-    return jsonify(result)
+# Create User class in database
+class User(UserMixin, db.Model):
+    __tablename__ = "users"
+    id = db.Column(Integer, primary_key=True)
+    username = db.Column(String(50), unique=True, nullable=False)
+    password_hash = db.Column(String(256), nullable=False)
+    is_admin = db.Column(db.Boolean(), default=False)
 
 
-@app.route("/products/<int:product_id>", methods=["GET"])
-def get_product(product_id):
-    """Get one product by ID"""
-    product = session.query(Product).filter(Product.id == product_id).first()
-    if not product:
-        return jsonify({"error": "Product not found"}), 404
-
-    return jsonify(
-        {
-            "id": product.id,
-            "name": product.product_name,
-            "price": product.product_price / 100,
-            "quantity": product.product_quantity,
-            "last_updated": str(product.date_updated),
-        }
-    )
-
-
-@app.route("/products", methods=["POST"])
-def add_product():
-    """Add a new product"""
-    data = request.get_json()
-    try:
-        new_product = Product(
-            product_name=data["name"],
-            product_price=int(float(data["price"]) * 100),  # convert dollars → cents
-            product_quantity=float(data["quantity"]),
-            date_updated=datetime.strptime(data["last_updated"], "%Y-%m-%d").date(),
+# Create admin user (skip if exists)
+with app.app_context():
+    # User class is defined locally in this file
+    if db.session.query(User).filter_by(username="admin").first():
+        logging.info("Admin user already exists, skipping creation")
+    else:
+        db.session.add(
+            User(
+                username="admin",
+                password_hash=generate_password_hash("admin123"),
+                is_admin=True,
+            )
         )
-        session.add(new_product)
-        session.commit()
-    except Exception as e:
-        session.rollback()
-        logging.exception("Failed to add product")
-        return jsonify({"error": str(e)}), 400
+        db.session.commit()
 
-    return jsonify({"message": "Product added successfully!"}), 201
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 
-@app.route("/backup", methods=["POST"])
-def backup():
-    """Backup DB to CSV"""
-    make_csv_backup_from_sqlite("inventory.db", "backup_csv.csv")
-    return jsonify({"message": "Backup created successfully!"})
+class ProductView(ModelView):
+    column_list = [
+        "id",
+        "name",
+        "price",
+        "quantity",
+        "date_updated",
+    ]
+
+
+class SupplierView(ModelView):
+    column_list = [
+        "id",
+        "name",
+        "date_updated",
+    ]
+
+
+# flask and flask-sqlalchemy initialization
+admin = Admin(app, name="Inventory Resource Planner", url="/")
+views = [
+    ModelView(Product, db.session, name="Products"),
+    ModelView(Supplier, db.session, name="Suppliers"),
+]
+admin.add_views(*views)
 
 
 if __name__ == "__main__":
